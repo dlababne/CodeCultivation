@@ -70,9 +70,6 @@ class Plant :
     def get_age(self)-> int:
         return self._plantAge
 
-    def display_statistics(self) -> None:
-        self._stats.display()
-
 class Flower(Plant):
 
     def __init__(self, name: str, height: float, age: int, color: str):
@@ -112,10 +109,6 @@ class Tree(Plant):
             )
         self._shade_count += 1
 
-    def display_statistics(self) -> None:
-        super().display_statistics()
-        print(f"{self._shade_count} shade")
-
 class Seed (Flower):
     def __init__(self, name: str, height: float, age: int, color: str, seeds: int) :
         super().__init__(name, height, age, color)
@@ -128,7 +121,11 @@ class Seed (Flower):
 
     def show (self):
         super().show()
-        print(f"Seeds: " , {self._seeds})
+        print(f"Seeds: {self._seeds}")
+
+def display_statistics(plant : Plant) -> None :
+    plant._stats = plant._stats.display()
+
 
 if __name__ == "__main__" :
     print("=== Garden statistics ===")
@@ -141,7 +138,7 @@ if __name__ == "__main__" :
     rose = Flower("Rose", 15.0, 10, "red")
     rose.show()
     print("[statistics for Rose]")
-    rose.display_statistics()
+    display_statistics(rose)
 
     print("[asking the rose to  grow and bloom]")
     rose.show()
@@ -150,22 +147,27 @@ if __name__ == "__main__" :
     rose.is_blooming()
     rose.grow()
     print("[statistics for Rose]")
-    rose.display_statistics()
+    display_statistics(rose)
     print(" ")
 
     print("=== Tree")
     oak = Tree("Oak", 200.0, 365, 5.0)
     oak.show()
     print("[statistics for Oak]")
-    oak.display_statistics()
+    display_statistics(oak)
     print("[asking the oak to produce shade]")
     oak.produce_shade()
     print("[statistics for Oak]")
-    oak.display_statistics()
+    display_statistics(oak)
     print(" ")
 
+    sunflower = Seed("Sunflower", 80.0, 45, "yellow", 6)
     print("=== Seed")
-    
-    rose.display_statistics()
-    oak.display_statistics()
-    sunflower.display_statistics()
+    sunflower.show()
+    sunflower.is_blooming()
+    print("[make sunflower grow, age and bloom]")
+    sunflower.show()
+    display_statistics(sunflower)
+    print("\n\n\n\n")
+    display_statistics(rose)
+    display_statistics(oak)
